@@ -1,0 +1,61 @@
+@gateway = http://localhost:8080
+
+### ---------- CATALOGO ----------
+GET {{gateway}}/catalogo/health
+
+### Primera consulta: BASE DE DATOS
+GET {{gateway}}/libros/978-3-16-148410-0
+
+### Segunda consulta: CACHE Redis
+GET {{gateway}}/libros/978-3-16-148410-0
+
+### Crear libro
+POST {{gateway}}/libros
+Content-Type: application/json
+
+{
+  "isbn": "978-0-307-47472-8",
+  "titulo": "La ciudad y los perros",
+  "autor": "Mario Vargas Llosa",
+  "genero": "Novela",
+  "anioPublicacion": 1963,
+  "copiasTotales": 3,
+  "copiasDisponibles": 3
+}
+
+### ---------- PRESTAMOS ----------
+GET {{gateway}}/prestamos/health
+
+### Crear prestamo
+POST {{gateway}}/prestamos
+Content-Type: application/json
+
+{
+  "isbn": "978-3-16-148410-0",
+  "miembroId": "M001"
+}
+
+### Consultar prestamo (BD y luego cache)
+GET {{gateway}}/prestamos/PRE-1001
+
+### Prestamo atrasado
+GET {{gateway}}/prestamos/PRE-1002
+
+### Devolver
+PUT {{gateway}}/prestamos/PRE-1001/devolver
+
+### ---------- MIEMBROS ----------
+GET {{gateway}}/miembros/health
+
+### Consultar miembro (BD y luego cache)
+GET {{gateway}}/miembros/M001
+
+### Crear miembro
+POST {{gateway}}/miembros
+Content-Type: application/json
+
+{
+  "nombre": "Pedro Salazar",
+  "email": "pedro.salazar@uisrael.edu.ec",
+  "tipoMiembro": "ESTUDIANTE"
+}
